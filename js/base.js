@@ -2,12 +2,17 @@
 const $ = (id) => document.getElementById(id);
 const db = supabase.createClient(CONFIG.url, CONFIG.cle);
 
-const pret = (async () => {
+// Vérifie qu'on est bien connecté, sinon crée un visiteur anonyme
+async function connecter() {
   const { data } = await db.auth.getSession();
   if (!data.session) {
     const { error } = await db.auth.signInAnonymously();
     if (error) throw error;
   }
+}
+
+const pret = (async () => {
+  await connecter();
   await db.rpc('quitter'); // ferme une ancienne discussion restée ouverte
 
   const salon = db.channel('en-ligne', { config: { presence: { key: crypto.randomUUID() } } });

@@ -17,8 +17,17 @@ async function chercher() {
   $('annuler').hidden = false;
   try {
     await pret;
+    await connecter();
+    let repare = false;
     while (cherche) {
       const { data, error } = await db.rpc('chercher_inconnu');
+      // accès refusé : la connexion est abîmée, on la refait une fois
+      if (error && error.code === '42501' && !repare) {
+        repare = true;
+        await db.auth.signOut({ scope: 'local' });
+        await connecter();
+        continue;
+      }
       if (error) throw error;
       if (data && cherche) { cherche = false; return ouvrirChat(data); }
       if (cherche) await new Promise((fin) => setTimeout(fin, 2000));
