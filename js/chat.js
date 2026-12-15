@@ -39,10 +39,10 @@ function ouvrirChat(d) {
   $('accueil').hidden = true;
   $('chat').hidden = false;
   $('lui').textContent = d.son_pseudo;
-  $('moi').textContent = 'Toi : ' + d.mon_pseudo;
+  $('moi').textContent = 'Inconnu·e';
   $('messages').replaceChildren();
   $('alerte').textContent = $('texte').value = '';
-  $('motifs').hidden = true;
+  $('motifs').hidden = $('emojis').hidden = true;
   $('texte').disabled = $('envoyer').disabled = false;
   ajouter('Vous êtes connectés. Dis bonjour !', 'note');
 

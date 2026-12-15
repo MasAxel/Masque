@@ -2,50 +2,63 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#ffc933">
 <title>Masqué</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Karla:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
-<header><strong>Masqué</strong><span id="enligne">Connexion…</span></header>
+<header><span id="enligne">Connexion…</span></header>
 
 <main id="accueil">
   <h1>Masqué</h1>
   <p>Parle à un inconnu, joue avec lui, et repars sans laisser de trace si tu veux. Pas de compte, pas de nom, pas de stress, défoule-toi. Juste une discussion au hasard.</p>
-  <label><input type="checkbox" id="majeur"> J’ai 18 ans ou plus</label>
+  <label class="age"><input type="checkbox" id="majeur"> J’ai 18 ans ou plus</label>
   <button id="trouver" disabled>Trouver un inconnu</button>
   <button id="annuler" class="discret" hidden>Annuler</button>
   <p id="info" role="status"></p>
+  <label class="petit" for="code">Tu as un code de retrouvailles ?</label>
+  <div class="ligne">
+    <input id="code" placeholder="Ex : Piment-Wifi-Baobab" autocomplete="off">
+    <button id="retrouver" class="discret">Retrouver</button>
+  </div>
 </main>
 
 <main id="chat" hidden>
-  <div class="qui"><b id="lui"></b><small id="moi"></small></div>
-  <div id="messages" aria-live="polite"></div>
-  <p id="alerte" role="status"></p>
-  <div class="saisie">
-    <input id="texte" maxlength="500" placeholder="Écris un message" aria-label="Message" autocomplete="off">
-    <button id="envoyer">Envoyer</button>
-  </div>
-  <div id="motifs" hidden>
-    <b>Pourquoi signaler cette personne ?</b>
-    <button data-motif="insultes">Insultes</button>
-    <button data-motif="spam">Spam ou pub</button>
-    <button data-motif="sexuel">Contenu sexuel</button>
-    <button data-motif="arnaque">Arnaque</button>
-    <button data-motif="autre">Autre</button>
-    <button data-motif="" class="discret">Annuler</button>
-  </div>
-  <div class="actions">
-    <button id="suivant" class="discret">Suivant</button>
-    <button id="signaler" class="rouge">Signaler</button>
+  <div class="qui"><div><b id="lui"></b><small id="moi"></small></div><button id="suivant">Suivant</button></div>
+  <div class="feuille">
+    <div id="messages" aria-live="polite"></div>
+    <p id="alerte" role="status"></p>
+    <div id="motifs" hidden>
+      <b>Pourquoi signaler cette personne ?</b>
+      <button data-motif="insultes">Insultes</button>
+      <button data-motif="spam">Spam ou pub</button>
+      <button data-motif="sexuel">Contenu sexuel</button>
+      <button data-motif="arnaque">Arnaque</button>
+      <button data-motif="autre">Autre</button>
+      <button data-motif="" class="discret">Annuler</button>
+    </div>
+    <div id="emojis" hidden></div>
+    <div class="outils">
+      <button data-bientot="Les jeux">🎮 Jeux</button>
+      <button data-bientot="Le vocal">🎤 Vocal</button>
+      <button id="signaler">🚩 Signaler</button>
+    </div>
+    <div class="ligne">
+      <button id="smiley" class="contour" aria-label="Emojis">😊</button>
+      <input id="texte" maxlength="500" placeholder="Écris un message" aria-label="Message" autocomplete="off">
+      <button id="envoyer">Envoyer</button>
+    </div>
   </div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="js/config.js"></script>
-<script src="js/base.js"></script>
-<script src="js/chat.js"></script>
-<script src="js/rencontre.js"></script>
+<script src="js/base.js?v=3"></script>
+<script src="js/chat.js?v=3"></script>
+<script src="js/rencontre.js?v=3"></script>
 <script src="js/signalement.js"></script>
+<script src="js/extras.js"></script>
 </body>
 </html>

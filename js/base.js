@@ -18,6 +18,15 @@ const pret = (async () => {
   const salon = db.channel('en-ligne', { config: { presence: { key: crypto.randomUUID() } } });
   salon.on('presence', { event: 'sync' }, () => {
     const n = Object.keys(salon.presenceState()).length;
-    $('enligne').textContent = `🟢 ${n} en ligne`;
+    $('enligne').innerHTML = `<b>${n}</b> ${n > 1 ? 'personnes' : 'personne'} en ligne`;
   }).subscribe((etat) => { if (etat === 'SUBSCRIBED') salon.track({}); });
 })();
+
+// Sur téléphone, garde tout visible quand le clavier est ouvert
+if (window.visualViewport) {
+  visualViewport.addEventListener('resize', () => {
+    document.body.style.height = visualViewport.height + 'px';
+    window.scrollTo(0, 0);
+    $('messages').scrollTop = $('messages').scrollHeight;
+  });
+}
