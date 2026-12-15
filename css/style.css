@@ -107,3 +107,5 @@ button.contour { padding:8px 16px; font-size:1.3rem; }
 .carte .sc b { font:2.5rem/1.1 'Bowlby One', system-ui, sans-serif; color:var(--jaune); }
 .carte .sc u { text-decoration:none; color:#777; font-size:1.7rem; }
 .carte em { font-style:normal; font-weight:800; }
+
+.bulle audio { display:block; width:220px; max-width:100%; }

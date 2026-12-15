@@ -36,7 +36,10 @@ function recevoir(chat, m) {
   }
   const reac = document.createElement('span');
   reac.className = 'reac';
-  el.append(document.createTextNode(m.contenu), reac);
+  if (m.vocal) ajouterLecteur(el, m.id);
+  else el.append(document.createTextNode(m.contenu));
+  el.append(reac);
+  verifierVocal();
   el.onclick = () => choisir(chat, m.id);
 
   const msg = { el, reac, texte: m.contenu, reactions: {} };
@@ -139,6 +142,7 @@ async function fermerChat() {
   clearTimeout(actuel.minuterie);
   const { canal } = actuel;
   actuel = null;
+  arreterVocal();
   await db.removeChannel(canal);
 }
 
