@@ -46,3 +46,31 @@ button.contour { padding:8px 16px; font-size:1.3rem; }
 #emojis, #motifs { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; background:#fff; border-radius:28px; padding:14px; }
 #motifs b { width:100%; text-align:center; }
 #emojis button { background:none; padding:4px 6px; font-size:1.5rem; }
+.bulle { cursor:pointer; }
+.bulle.choisie { outline:2px solid var(--noir); }
+.cite { display:block; max-height:3em; overflow:hidden; margin-bottom:4px; padding-left:8px; border-left:3px solid var(--bleu); font-size:.85rem; opacity:.75; }
+.reac { display:block; font-size:1.1rem; }
+.reac:empty { display:none; }
+#barre { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; background:#fff; border-radius:28px; padding:10px; }
+#barre button { background:var(--creme); padding:6px 10px; font-size:1.1rem; }
+#reponse { display:flex; align-items:center; gap:8px; background:#fff; border-radius:20px; padding:6px 6px 6px 16px; }
+#reponse span { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:.9rem; }
+#reponse button { padding:6px 12px; }
+#jeu { flex:0 1 auto; max-height:65%; overflow-y:auto; display:flex; flex-wrap:wrap; justify-content:center; align-content:flex-start; gap:8px; padding:14px; border-radius:28px; background:var(--noir); color:#fff; }
+#jeu h2 { width:100%; margin:0; text-align:center; font-size:1.1rem; color:var(--jaune); }
+#jeu p { width:100%; margin:0; text-align:center; }
+#jeu input, #jeu select { width:100%; flex:none; border-radius:999px; padding:10px 16px; font:inherit; }
+#jeu .large { width:100%; }
+#jeu .gagne { background:var(--vert); }
+#jeu .faux { background:var(--rouge); color:#fff; }
+.grille { display:grid; gap:8px; }
+.trois { grid-template-columns:repeat(3, 68px); }
+.quatre { grid-template-columns:repeat(4, 56px); }
+#jeu .case { height:56px; padding:0; font-size:1.5rem; border-radius:45% 55% 48% 52% / 52% 48% 55% 45%; background:var(--creme); }
+.trois .case { min-height:68px; }
+#jeu .case.gagne { background:var(--jaune); }
+.mains { width:100%; text-align:center; font-size:2.4rem; }
+.mains.pop { animation:pop .4s ease-out; }
+@keyframes pop { from { scale:.4; } 60% { scale:1.2; } }
+@media (prefers-reduced-motion: reduce) { .mains.pop { animation:none; } }
+.score { align-self:center; white-space:pre-line; text-align:center; padding:12px 24px; border-radius:24px; background:var(--noir); color:var(--jaune); font-weight:800; }
